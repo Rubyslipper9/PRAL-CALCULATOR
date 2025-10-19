@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAL Calculator - Track Your Diet's Acid-Alkaline Balance</title>
+    <meta name="description" content="Calculate the Potential Renal Acid Load (PRAL) of your diet. Track alkaline and acidic foods to maintain optimal body pH balance.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1f2e;
+            background-color: #f8fafc;
+        }
+
+        .hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: rgba(34, 197, 94, 0.1);
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #1a1f2e;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .hero .description {
+            max-width: 48rem;
+            margin: 0 auto;
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 72rem;
+            margin: 3rem auto 0;
+            padding: 0 1rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .info-card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card-icon.alkaline {
+            background-color: rgba(34, 197, 94, 0.1);
+        }
+
+        .info-card-icon.neutral {
+            background-color: rgba(148, 163, 184, 0.2);
+        }
+
+        .info-card-icon.acidic {
+            background-color: rgba(249, 115, 22, 0.1);
+        }
+
+        .info-card-icon span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .info-card-icon.alkaline span {
+            background-color: #22c55e;
+        }
+
+        .info-card-icon.neutral span {
+            background-color: #94a3b8;
+        }
+
+        .info-card-icon.acidic span {
+            background-color: #f97316;
+        }
+
+        .info-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: #1a1f2e;
+        }
+
+        .info-card p {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .container {
+            max-width: 88rem;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+            color: #1a1f2e;
+        }
+
+        .section-header p {
+            color: #64748b;
+        }
+
+        .search-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .search-container {
+                flex-direction: row;
+            }
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            width: 16px;
+            height: 16px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 0.625rem 0.75rem 0.625rem 2.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            background-color: white;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        select {
+            padding-left: 0.75rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5rem;
+            padding-right: 2.5rem;
+        }
+
+        @media (min-width: 640px) {
+            select {
+                width: 200px;
+            }
+        }
+
+        .food-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 640px) {
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .food-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .food-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s;
+        }
+
+        .food-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .food-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .food-card-title {
+            flex: 1;
+        }
+
+        .food-card-title h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1f2e;
+            margin-bottom: 0.25rem;
+        }
+
+        .food-card-title p {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .add-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            color: #64748b;
+            transition: color 0.2s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.375rem;
+        }
+
+        .add-btn:hover {
+            background-color: #f1f5f9;
+            color: #22c55e;
+        }
+
+        .food-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pral-value {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pral-value .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a1f2e;
+        }
+
+        .pral-value .serving {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        .badge.alkaline {
+            background-color: #22c55e;
+        }
+
+        .badge.acidic {
+            background-color: #f97316;
+        }
+
+        .badge.neutral {
+            background-color: #94a3b8;
+            color: #1a1f2e;
+        }
+
+        .calculator {
+            position: sticky;
+            top: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .card-empty {
+            padding: 2rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .calc-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1a1f2e;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem 0.75rem;
+            color: #ef4444;
+            font-size: 0.875rem;
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .clear-btn:hover {
+            background-color: #fef2f2;
+        }
+
+        .selected-food {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .selected-food:last-child {
+            border-bottom: none;
+        }
+
+        .selected-food-info {
+            flex: 1;
+        }
+
+        .selected-food-info p:first-child {
+            font-weight: 500;
+            color: #1a1f2e;
+            margin-bottom: 0.25rem;
+        }
+
+        .selected-food-info p:last-child {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .selected-food-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .selected-food-pral {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .selected-food-pral.alkaline {
+            color: #22c55e;
+        }
+
+        .selected-food-pral.acidic {
+            color: #f97316;
+        }
+
+        .selected-food-pral.neutral {
+            color: #64748b;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            color: #94a3b8;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background-color: #fef2f2;
+            color: #ef4444;
+        }
+
+        .total-card {
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid;
+            transition: all 0.3s;
+        }
+
+        .total-card.alkaline-bg {
+            border-color: #22c55e;
+            background-color: rgba(34, 197, 94, 0.05);
+        }
+
+        .total-card.acidic-bg {
+            border-color: #f97316;
+            background-color: rgba(249, 115, 22, 0.05);
+        }
+
+        .total-card.neutral-bg {
+            border-color: #e2e8f0;
+            background-color: white;
+        }
+
+        .total-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+
+        .total-value.alkaline {
+            color: #22c55e;
+        }
+
+        .total-value.acidic {
+            color: #f97316;
+        }
+
+        .total-value.neutral {
+            color: #64748b;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            border: 1px solid;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-badge.alkaline {
+            border-color: #22c55e;
+            color: #22c55e;
+        }
+
+        .result-badge.acidic {
+            border-color: #f97316;
+            color: #f97316;
+        }
+
+        .result-badge.neutral {
+            border-color: #e2e8f0;
+            color: #64748b;
+        }
+
+        .progress-bar-container {
+            position: relative;
+            height: 12px;
+            background-color: #f1f5f9;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            height: 100%;
+            transition: all 0.5s;
+        }
+
+        .progress-bar.alkaline {
+            background-color: #22c55e;
+            transform-origin: right;
+        }
+
+        .progress-bar.acidic {
+            background-color: #f97316;
+            transform-origin: left;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            border-top: 1px solid #e2e8f0;
+            background-color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1a1f2e;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <div class="hero-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                </svg>
+            </div>
+            <h1>PRAL Calculator</h1>
+            <p class="subtitle">Potential Renal Acid Load</p>
+            <p class="description">
+                Track the acid-alkaline balance of your diet. PRAL measures the acidic or alkaline 
+                effect foods have on your body after digestion. Negative values indicate alkaline foods, 
+                positive values indicate acidic foods.
+            </p>
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-card-icon alkaline">
+                    <span></span>
+                </div>
+                <h3>Alkaline Foods</h3>
+                <p>Negative PRAL values. Most fruits and vegetables help balance your body's pH.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-icon neutral">
+                    <span></span>
+                </div>
+                <h3>Neutral Foods</h3>
+                <p>PRAL values near zero. Balanced foods with minimal acid or alkaline effect.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-icon acidic">
+                    <span></span>
+                </div>
+                <h3>Acidic Foods</h3>
+                <p>Positive PRAL values. Protein-rich foods like meat, cheese, and grains.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="grid">
+            <!-- Food Database Section -->
+            <div>
+                <div class="section-header">
+                    <h2>Food Database</h2>
+                    <p>Search and add foods to calculate your total PRAL value</p>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search foods...">
+                    </div>
+                    <select id="categorySelect">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <!-- Food List -->
+                <div id="foodList" class="food-grid"></div>
+                <div id="emptyState" class="empty-state hidden">
+                    <p>No foods found. Try a different search.</p>
+                </div>
+            </div>
+
+            <!-- Calculator Section -->
+            <div class="calculator">
+                <div id="calculatorEmpty" class="card card-empty">
+                    <p>Add foods to calculate your total PRAL value</p>
+                </div>
+
+                <div id="calculatorContent" class="hidden">
+                    <div class="card">
+                        <div class="calc-header">
+                            <h3>Your Selection</h3>
+                            <button class="clear-btn" onclick="clearAll()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                                Clear All
+                            </button>
+                        </div>
+                        <div id="selectedFoods"></div>
+                    </div>
+
+                    <div id="totalCard" class="card total-card neutral-bg" style="margin-top: 1rem;">
+                        <p class="total-label">Total PRAL</p>
+                        <p id="totalValue" class="total-value neutral">0.0</p>
+                        <span id="resultBadge" class="result-badge neutral">Add foods to get started</span>
+                        
+                        <div class="progress-bar-container">
+                            <div id="progressBar" class="progress-bar"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>Alkaline</span>
+                            <span>Neutral</span>
+                            <span>Acidic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>PRAL values are estimates based on food composition. Consult a healthcare professional for personalized dietary advice.</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // Food Database
+        const foodDatabase = [
+            // Vegetables (Alkaline)
+            { id: "1", name: "Spinach", category: "Vegetables", pral: -14.0, serving: "100g" },
+            { id: "2", name: "Broccoli", category: "Vegetables", pral: -1.2, serving: "100g" },
+            { id: "3", name: "Carrots", category: "Vegetables", pral: -4.9, serving: "100g" },
+            { id: "4", name: "Cucumber", category: "Vegetables", pral: -0.8, serving: "100g" },
+            { id: "5", name: "Tomatoes", category: "Vegetables", pral: -3.1, serving: "100g" },
+            { id: "6", name: "Kale", category: "Vegetables", pral: -8.3, serving: "100g" },
+            { id: "7", name: "Bell Peppers", category: "Vegetables", pral: -1.4, serving: "100g" },
+            { id: "8", name: "Zucchini", category: "Vegetables", pral: -4.6, serving: "100g" },
+            
+            // Fruits (Alkaline)
+            { id: "9", name: "Banana", category: "Fruits", pral: -5.5, serving: "1 medium" },
+            { id: "10", name: "Apple", category: "Fruits", pral: -2.2, serving: "1 medium" },
+            { id: "11", name: "Orange", category: "Fruits", pral: -2.7, serving: "1 medium" },
+            { id: "12", name: "Grapes", category: "Fruits", pral: -3.9, serving: "100g" },
+            { id: "13", name: "Strawberries", category: "Fruits", pral: -2.2, serving: "100g" },
+            { id: "14", name: "Watermelon", category: "Fruits", pral: -1.9, serving: "100g" },
+            { id: "15", name: "Pineapple", category: "Fruits", pral: -2.7, serving: "100g" },
+            
+            // Meat & Fish (Acidic)
+            { id: "16", name: "Chicken Breast", category: "Meat & Fish", pral: 8.7, serving: "100g" },
+            { id: "17", name: "Beef", category: "Meat & Fish", pral: 7.8, serving: "100g" },
+            { id: "18", name: "Pork", category: "Meat & Fish", pral: 7.9, serving: "100g" },
+            { id: "19", name: "Salmon", category: "Meat & Fish", pral: 7.2, serving: "100g" },
+            { id: "20", name: "Tuna", category: "Meat & Fish", pral: 10.2, serving: "100g" },
+            { id: "21", name: "Turkey", category: "Meat & Fish", pral: 9.9, serving: "100g" },
+            
+            // Dairy (Acidic)
+            { id: "22", name: "Milk", category: "Dairy", pral: 0.7, serving: "1 cup" },
+            { id: "23", name: "Cheddar Cheese", category: "Dairy", pral: 26.4, serving: "100g" },
+            { id: "24", name: "Yogurt", category: "Dairy", pral: 1.5, serving: "1 cup" },
+            { id: "25", name: "Mozzarella", category: "Dairy", pral: 19.1, serving: "100g" },
+            { id: "26", name: "Parmesan", category: "Dairy", pral: 34.2, serving: "100g" },
+            
+            // Grains (Slightly Acidic)
+            { id: "27", name: "White Rice", category: "Grains", pral: 1.7, serving: "100g cooked" },
+            { id: "28", name: "Brown Rice", category: "Grains", pral: 12.5, serving: "100g cooked" },
+            { id: "29", name: "Whole Wheat Bread", category: "Grains", pral: 1.8, serving: "1 slice" },
+            { id: "30", name: "Oats", category: "Grains", pral: 10.7, serving: "100g" },
+            { id: "31", name: "Quinoa", category: "Grains", pral: -0.2, serving: "100g cooked" },
+            { id: "32", name: "Pasta", category: "Grains", pral: 6.7, serving: "100g cooked" },
+            
+            // Legumes (Variable)
+            { id: "33", name: "Lentils", category: "Legumes", pral: 3.5, serving: "100g cooked" },
+            { id: "34", name: "Chickpeas", category: "Legumes", pral: 1.6, serving: "100g cooked" },
+            { id: "35", name: "Black Beans", category: "Legumes", pral: 1.2, serving: "100g cooked" },
+            { id: "36", name: "Green Beans", category: "Legumes", pral: -3.1, serving: "100g" },
+            
+            // Nuts & Seeds (Slightly Acidic)
+            { id: "37", name: "Almonds", category: "Nuts & Seeds", pral: 4.3, serving: "28g" },
+            { id: "38", name: "Walnuts", category: "Nuts & Seeds", pral: 6.8, serving: "28g" },
+            { id: "39", name: "Peanuts", category: "Nuts & Seeds", pral: 8.3, serving: "28g" },
+            { id: "40", name: "Sunflower Seeds", category: "Nuts & Seeds", pral: 5.9, serving: "28g" },
+            
+            // Beverages
+            { id: "41", name: "Coffee", category: "Beverages", pral: -1.4, serving: "1 cup" },
+            { id: "42", name: "Green Tea", category: "Beverages", pral: -0.3, serving: "1 cup" },
+            { id: "43", name: "Cola", category: "Beverages", pral: 0.4, serving: "1 cup" },
+        ];
+
+        // State
+        let selectedFoods = [];
+        let filteredFoods = [...foodDatabase];
+
+        // Initialize
+        function init() {
+            populateCategories();
+            renderFoodList();
+            setupEventListeners();
+        }
+
+        function populateCategories() {
+            const categories = [...new Set(foodDatabase.map(f => f.category))];
+            const select = document.getElementById('categorySelect');
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                select.appendChild(option);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', filterFoods);
+            document.getElementById('categorySelect').addEventListener('change', filterFoods);
+        }
+
+        function filterFoods() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categorySelect').value;
+
+            filteredFoods = foodDatabase.filter(food => {
+                const matchesSearch = food.name.toLowerCase().includes(searchTerm);
+                const matchesCategory = category === 'all' || food.category === category;
+                return matchesSearch && matchesCategory;
+            });
+
+            renderFoodList();
+        }
+
+        function getPralClass(pral) {
+            if (pral < -2) return 'alkaline';
+            if (pral > 2) return 'acidic';
+            return 'neutral';
+        }
+
+        function getPralLabel(pral) {
+            if (pral < -2) return 'Alkaline';
+            if (pral > 2) return 'Acidic';
+            return 'Neutral';
+        }
+
+        function renderFoodList() {
+            const container = document.getElementById('foodList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filteredFoods.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filteredFoods.map(food => `
+                <div class="food-card">
+                    <div class="food-card-header">
+                        <div class="food-card-title">
+                            <h3>${food.name}</h3>
+                            <p>${food.category}</p>
+                        </div>
+                        <button class="add-btn" onclick="addFood('${food.id}')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="food-card-footer">
+                        <div class="pral-value">
+                            <span class="value">${food.pral > 0 ? '+' : ''}${food.pral.toFixed(1)}</span>
+                            <span class="serving">per ${food.serving}</span>
+                        </div>
+                        <span class="badge ${getPralClass(food.pral)}">${getPralLabel(food.pral)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addFood(foodId) {
+            const food = foodDatabase.find(f => f.id === foodId);
+            if (food) {
+                const newFood = { ...food, uniqueId: Date.now() + Math.random() };
+                selectedFoods.push(newFood);
+                showToast(`Added ${food.name} to your calculation`);
+                updateCalculator();
+            }
+        }
+
+        function removeFood(uniqueId) {
+            selectedFoods = selectedFoods.filter(f => f.uniqueId !== uniqueId);
+            updateCalculator();
+        }
+
+        function clearAll() {
+            selectedFoods = [];
+            showToast('Cleared all foods');
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const empty = document.getElementById('calculatorEmpty');
+            const content = document.getElementById('calculatorContent');
+
+            if (selectedFoods.length === 0) {
+                empty.classList.remove('hidden');
+                content.classList.add('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            renderSelectedFoods();
+            updateTotal();
+        }
+
+        function renderSelectedFoods() {
+            const container = document.getElementById('selectedFoods');
+            container.innerHTML = selectedFoods.map(food => `
+                <div class="selected-food">
+                    <div class="selected-food-info">
+                        <p>${food.name}</p>
+                        <p>${food.serving}</p>
+                    </div>
+                    <div class="selected-food-actions">
+                        <span class="selected-food-pral ${getPralClass(food.pral)}">
+                            ${food.pral > 0 ? '+' : ''}${food.pral.toFixed(1)}
+                        </span>
+                        <button class="remove-btn" onclick="removeFood(${food.uniqueId})">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateTotal() {
+            const total = selectedFoods.reduce((sum, food) => sum + food.pral, 0);
+            const totalValue = document.getElementById('totalValue');
+            const totalCard = document.getElementById('totalCard');
+            const resultBadge = document.getElementById('resultBadge');
+            const progressBar = document.getElementById('progressBar');
+
+            // Update value
+            totalValue.textContent = (total > 0 ? '+' : '') + total.toFixed(1);
+
+            // Update classes
+            const pralClass = getPralClass(total);
+            totalValue.className = 'total-value ' + pralClass;
+            
+            // Update card background
+            totalCard.className = 'card total-card ' + 
+                (total < -5 ? 'alkaline-bg' : total > 5 ? 'acidic-bg' : 'neutral-bg');
+
+            // Update result message
+            let message = 'Balanced! Your selection is well-rounded.';
+            if (total < -5) message = 'Great! Your selection is alkaline-rich.';
+            if (total > 5) message = 'Consider adding more alkaline foods.';
+            
+            resultBadge.textContent = message;
+            resultBadge.className = 'result-badge ' + pralClass;
+
+            // Update progress bar
+            const percentage = Math.min(Math.abs(total) * 2, 50);
+            progressBar.className = 'progress-bar ' + (total < 0 ? 'alkaline' : 'acidic');
+            
+            if (total < 0) {
+                progressBar.style.width = percentage + '%';
+                progressBar.style.transform = 'translateX(-100%)';
+            } else {
+                progressBar.style.width = percentage + '%';
+                progressBar.style.transform = 'translateX(0)';
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
